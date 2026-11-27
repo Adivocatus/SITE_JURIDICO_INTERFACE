@@ -33,10 +33,13 @@ document.querySelectorAll('.navbar a[href^="#"]').forEach(function (link) {
 
 const btnLogin = document.querySelector(".btn-login");
 
-const botoesPrimarios = document.querySelectorAll(".btn-primary");
+const btnCadastro = document.querySelector("#btnCadastro");
+
+const botoesPrimarios = document.querySelectorAll(
+    "button.btn-primary:not(#btnCadastro)"
+);
 
 const btnEspecialidades = document.querySelector(".btn-secondary");
-
 
 // ==========================================
 // FUNÇÃO PARA CRIAR MODAL
@@ -179,6 +182,201 @@ function abrirConsultoria() {
 
 
 // ==========================================
+// CADASTRO DE CLIENTE
+// ==========================================
+
+function abrirCadastro() {
+
+    const modal = criarModal(`
+
+        <h2>Cadastro de Cliente</h2>
+
+        <p class="modal-descricao">
+            Preencha seus dados para criar sua conta.
+        </p>
+
+        <form id="formCadastro">
+
+            <label>Nome completo</label>
+            <input
+                type="text"
+                id="nomeCadastro"
+                placeholder="Digite seu nome completo"
+                autocomplete="name"
+                required
+            >
+
+            <label>Senha</label>
+            <input
+                type="password"
+                id="senhaCadastro"
+                placeholder="Crie uma senha"
+                minlength="6"
+                autocomplete="new-password"
+                required
+            >
+
+            <label>CPF</label>
+            <input
+                type="text"
+                id="cpfCadastro"
+                placeholder="000.000.000-00"
+                maxlength="14"
+                inputmode="numeric"
+                required
+            >
+
+            <label>Endereço</label>
+            <input
+                type="text"
+                id="enderecoCadastro"
+                placeholder="Digite seu endereço completo"
+                maxlength="100"
+                required
+            >
+
+            <label>Contato</label>
+            <input
+                type="text"
+                id="contatoCadastro"
+                placeholder="Telefone ou e-mail"
+                maxlength="50"
+                required
+            >
+
+            <button type="submit" class="btn-primary modal-botao">
+                Criar cadastro
+            </button>
+
+        </form>
+    `);
+
+    const form = modal.querySelector("#formCadastro");
+
+    const cpf = modal.querySelector("#cpfCadastro");
+
+    // Máscara do CPF
+    cpf.addEventListener("input", function () {
+
+        let v = cpf.value.replace(/\D/g, "").slice(0, 11);
+
+        v = v.replace(/(\d{3})(\d)/, "$1.$2");
+        v = v.replace(/(\d{3})(\d)/, "$1.$2");
+        v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+        cpf.value = v;
+
+    });
+
+    // Validação do CPF
+    function validarCPF(valor) {
+
+        const d = valor.replace(/\D/g, "");
+
+        if (d.length !== 11 || /^(\d)\1+$/.test(d)) {
+            return false;
+        }
+
+        for (let t = 9; t < 11; t++) {
+
+            let soma = 0;
+
+            for (let i = 0; i < t; i++) {
+                soma += Number(d[i]) * (t + 1 - i);
+            }
+
+            const digito = (soma * 10 % 11) % 10;
+
+            if (digito !== Number(d[t])) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Envio do cadastro
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const nome = modal.querySelector("#nomeCadastro").value.trim();
+        const senha = modal.querySelector("#senhaCadastro").value;
+        const documento = cpf.value;
+        const endereco = modal.querySelector("#enderecoCadastro").value.trim();
+        const contato = modal.querySelector("#contatoCadastro").value.trim();
+
+        if (nome.split(/\s+/).length < 2) {
+            alert("Informe seu nome completo.");
+            return;
+        }
+
+        if (senha.length < 6) {
+            alert("A senha deve possuir pelo menos 6 caracteres.");
+            return;
+        }
+
+        if (!validarCPF(documento)) {
+            alert("Informe um CPF válido.");
+            return;
+        }
+
+        if (endereco.length < 5) {
+            alert("Informe seu endereço completo.");
+            return;
+        }
+
+        if (contato.length < 8) {
+            alert("Informe um contato válido.");
+            return;
+        }
+
+        const botao = form.querySelector("button[type=submit]");
+
+        botao.disabled = true;
+        botao.textContent = "Cadastrando...";
+
+        try {
+
+            await Api.cadastrar({
+
+                NomeCliente: nome,
+                SenhaCliente: senha,
+                CPF_Cliente: documento,
+                EnderecoClientes: endereco,
+                ContatoCliente: contato,
+
+                // Campo exigido atualmente pela API.
+                // Não será exibido no formulário.
+                DadosJuridicosClientes: "-"
+
+            });
+
+            alert(
+                "Cadastro realizado com sucesso!\n\n" +
+                "Agora você já pode acessar sua Área do Cliente."
+            );
+
+            fecharModal(modal);
+
+        } catch (erro) {
+
+            alert(
+                "Não foi possível realizar o cadastro.\n\n" +
+                erro.message
+            );
+
+            botao.disabled = false;
+            botao.textContent = "Criar cadastro";
+
+        }
+
+    });
+
+}
+
+
+// ==========================================
 // BOTÕES PRINCIPAIS
 // ==========================================
 
@@ -191,6 +389,20 @@ botoesPrimarios.forEach(function (botao) {
     });
 
 });
+
+// ==========================================
+// BOTÃO REALIZAR CADASTRO
+// ==========================================
+
+if (btnCadastro) {
+
+    btnCadastro.addEventListener("click", function () {
+
+        abrirCadastro();
+
+    });
+
+}
 
 
 // ==========================================
