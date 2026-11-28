@@ -52,18 +52,6 @@
       ${[['Como funciona a consultoria online?', 'Você descreve o caso, a triagem encaminha ao advogado da área adequada e ele retorna o contato.'], ['Meus dados estão protegidos?', 'Os dados são tratados conforme a LGPD e usados apenas para analisar o seu caso.'], ['Qual o horário de atendimento?', 'Segunda à sexta, das 08:00 às 18:00.']].map(([q, a]) => `<div class="acc"><button class="acc-q" type="button">${q}</button><div class="acc-a">${a}</div></div>`).join('')}</div>`;
   }
 
-  /* ---------- advogados (API com fallback) ---------- */
-  if (page === 'equipe') (async () => {
-    let L = [['Bernardo Carter', 'Direito Empresarial', 'Consultoria corporativa e contratos empresariais.'], ['Flávio Bristol', 'Direito Tributário', 'Planejamento tributário e defesa fiscal.'], ['Gustavo Luiz', 'Direito Penal', 'Defesa criminal com atendimento personalizado.'], ['Thales Vieira', 'Direito Digital', 'Internet, proteção de dados e tecnologia.'], ['Vitor', 'Direito Imobiliário', 'Imóveis e direitos reais.']].map(([nome, esp, txt]) => ({ nome, esp, txt }));
-    try { const r = await Api.advogados(); if (r.length) L = r.map(a => ({ nome: a.NomeAdvogadosAssociados, esp: a.DadosJuridicosAdvogadosAssociados, reg: a.RegistroAdvogadosAssociados })); } catch {}
-    const esps = [...new Set(L.map(l => l.esp))]; let cat = 'Todos';
-    root.innerHTML = `<div class="section-title"><span>Equipe Jurídica</span><h2>Nossos Advogados</h2></div><input class="search" type="search" placeholder="Buscar por nome ou área" aria-label="Buscar advogado">
-      <div class="bar">${['Todos', ...esps].map((c, i) => `<button type="button" class="chip${i ? '' : ' on'}">${esc(c)}</button>`).join('')}</div><div class="grid" id="lista"></div>`;
-    const draw = () => { const q = $('.search').value.toLowerCase(); const r = L.filter(l => (cat === 'Todos' || l.esp === cat) && (l.nome + l.esp).toLowerCase().includes(q));
-      $('#lista').innerHTML = r.map(l => `<article class="card"><span class="tag">${esc(l.esp)}</span><h3>${esc(l.nome)}</h3>${l.reg ? `<p>OAB/Registro: ${esc(l.reg)}</p>` : `<p>${esc(l.txt)}</p>`}<a class="btn-secondary btn-link" style="margin-top:18px" href="consultoria.html?area=${encodeURIComponent(l.esp)}">Falar com ${esc(l.nome.split(' ')[0])}</a></article>`).join('') || '<p class="note">Nenhum advogado encontrado.</p>'; };
-    $('.search').oninput = draw; $$('.chip').forEach(b => b.onclick = () => { cat = b.textContent; $$('.chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }); draw();
-  })();
-
   /* ---------- artigos ---------- */
   if (page === 'artigos') {
     const A = [['Trabalhista', 'Rescisão: quais verbas devo receber?'], ['Tributário', 'Planejamento tributário para pequenas empresas'], ['Imobiliário', 'Documentos essenciais na compra de um imóvel'], ['Digital', 'LGPD: o que sua empresa precisa fazer'], ['Penal', 'Meus direitos ao ser abordado ou preso'], ['Empresarial', 'Contrato social: o que não pode faltar']];

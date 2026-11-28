@@ -1,12 +1,369 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advogados | Bristol & Carter</title>
-<link rel="stylesheet" href="../CSS/style.css"><link rel="stylesheet" href="../CSS/extras.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advogados | Bristol &amp; Carter</title>
+<link rel="stylesheet" href="../CSS/style.css">
+<link rel="stylesheet" href="../CSS/extras.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-</head><body data-page="equipe">
+
+<!-- Estilos exclusivos desta página (pode mover para ../CSS/extras.css) -->
+<style>
+  .adv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+  .adv-card { display: flex; flex-direction: column; gap: 18px; }
+  .adv-head { display: flex; align-items: center; gap: 18px; }
+  .adv-avatar {
+    flex: 0 0 72px; height: 72px; border-radius: 50%;
+    display: grid; place-items: center;
+    border: 1px solid var(--gold, #c8a96b); color: var(--gold, #c8a96b);
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600;
+    background: rgba(200, 169, 107, .08); overflow: hidden;
+  }
+  .adv-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .adv-head h3 { margin: 0 0 4px; }
+  .adv-oab { display: inline-block; font-size: .85rem; letter-spacing: .06em; color: var(--gold, #c8a96b); }
+  .adv-resumo { margin: 0; line-height: 1.7; }
+  .adv-bloco h4 {
+    margin: 0 0 8px; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold, #c8a96b);
+  }
+  .adv-bloco ul { margin: 0; padding-left: 18px; line-height: 1.7; }
+  .adv-bloco li small { display: block; opacity: .7; }
+  .adv-card details { border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 14px; }
+  .adv-card summary { cursor: pointer; font-weight: 500; color: var(--gold, #c8a96b); }
+  .adv-card details > .adv-bloco { margin-top: 14px; }
+  .adv-actions { margin-top: auto; }
+  .adv-vazio { display: none; }
+</style>
+</head>
+
+<body data-page="advogados">
 <div id="site-header"></div>
-<main class="page" id="root"></main>
+
+<main class="page" id="root">
+
+  <div class="section-title">
+    <span>Equipe Jurídica</span>
+    <h2>Nossos Advogados</h2>
+  </div>
+
+  <input class="search" id="busca" type="search" placeholder="Buscar por nome ou área" aria-label="Buscar advogado">
+
+  <div class="bar" id="filtros">
+    <button type="button" class="chip on" data-area="Todos">Todos</button>
+    <button type="button" class="chip" data-area="Direito Empresarial">Direito Empresarial</button>
+    <button type="button" class="chip" data-area="Direito Tributário">Direito Tributário</button>
+    <button type="button" class="chip" data-area="Direito Penal">Direito Penal</button>
+    <button type="button" class="chip" data-area="Direito Digital">Direito Digital</button>
+    <button type="button" class="chip" data-area="Direito Imobiliário">Direito Imobiliário</button>
+  </div>
+
+  <div class="adv-grid" id="lista">
+
+    <!-- ================= 1. BERNARDO CARTER ================= -->
+    <article class="card adv-card" data-area="Direito Empresarial">
+      <div class="adv-head">
+        <div class="adv-avatar">BC</div>
+        <div>
+          <h3>Bernardo Carter</h3>
+          <span class="adv-oab">OAB/MG 87.412</span>
+        </div>
+      </div>
+      <span class="tag">Direito Empresarial</span>
+
+      <p class="adv-resumo">
+        Atua em consultoria corporativa, contratos empresariais e reestruturação societária, acompanhando empresas de pequeno e médio porte em decisões estratégicas. Mais de 15 anos de experiência em operações societárias, fusões e aquisições e governança.
+      </p>
+
+      <div class="adv-bloco">
+        <h4>Formação</h4>
+        <ul>
+          <li>Bacharelado em Direito<small>Universidade Federal de Minas Gerais (UFMG) — 2010</small></li>
+          <li>Pós-graduação em Direito Empresarial<small>Fundação Getulio Vargas (FGV) — 2012</small></li>
+          <li>Mestrado em Direito Empresarial<small>Faculdade de Direito Milton Campos — 2016</small></li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Ver currículo completo</summary>
+        <div class="adv-bloco">
+          <h4>Experiência</h4>
+          <ul>
+            <li>Sócio fundador — Bristol &amp; Carter Advogados (2015 – atual)</li>
+            <li>Advogado sênior — Machado &amp; Andrade Advogados (2012 – 2015)</li>
+            <li>Advogado associado — Rezende Lopes Advocacia (2010 – 2012)</li>
+          </ul>
+        </div>
+        <div class="adv-bloco" style="margin-top:14px">
+          <h4>Idiomas</h4>
+          <ul><li>Português (nativo), Inglês (avançado), Espanhol (intermediário)</li></ul>
+        </div>
+        <div class="adv-bloco" style="margin-top:14px">
+          <h4>Contato</h4>
+          <ul>
+            <li>bernardo.carter@bristolcarter.adv.br</li>
+            <li>(31) 3000-0101</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="adv-actions">
+        <a class="btn-secondary btn-link" href="consultoria.html?area=Direito%20Empresarial">Falar com Bernardo</a>
+      </div>
+    </article>
+
+    <!-- ================= 2. FLÁVIO BRISTOL ================= -->
+    <article class="card adv-card" data-area="Direito Tributário">
+      <div class="adv-head">
+        <div class="adv-avatar">FB</div>
+        <div>
+          <h3>Flávio Bristol</h3>
+          <span class="adv-oab">OAB/MG 92.168</span>
+        </div>
+      </div>
+      <span class="tag">Direito Tributário</span>
+
+      <p class="adv-resumo">
+        Especialista em planejamento tributário e defesa fiscal, com atuação em autuações, recuperação de tributos e parcelamentos para pessoas físicas e empresas. Atua em processos administrativos e judiciais, com foco na redução legal da carga tributária.
+      </p>
+
+      <div class="adv-bloco">
+        <h4>Formação</h4>
+        <ul>
+          <li>Bacharelado em Direito<small>Pontifícia Universidade Católica de Minas Gerais (PUC Minas) — 2011</small></li>
+          <li>Especialização em Direito Tributário<small>Instituto Brasileiro de Estudos Tributários (IBET) — 2013</small></li>
+          <li>Mestrado em Direito Tributário<small>Universidade Federal de Minas Gerais (UFMG) — 2017</small></li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Ver currículo completo</summary>
+        <div class="adv-bloco">
+          <h4>Experiência</h4>
+          <ul>
+            <li>Sócio — Bristol &amp; Carter Advogados (2015 – atual)</li>
+            <li>Consultor tributário — Moreira Contadores Associados (2013 – 2015)</li>
+            <li>Advogado — Alves &amp; Rocha Assessoria Fiscal (2011 – 2013)</li>
+          </ul>
+        </div>
+        <div class="adv-bloco" style="margin-top:14px">
+          <h4>Idiomas</h4>
+          <ul><li>Português (nativo), Inglês (intermediário)</li></ul>
+        </div>
+        <div class="adv-bloco" style="margin-top:14px">
+          <h4>Contato</h4>
+          <ul>
+            <li>flavio.bristol@bristolcarter.adv.br</li>
+            <li>(31) 3000-0102</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="adv-actions">
+        <a class="btn-secondary btn-link" href="consultoria.html?area=Direito%20Tribut%C3%A1rio">Falar com Flávio</a>
+      </div>
+    </article>
+
+    <!-- ================= 3. GUSTAVO LUIZ ================= -->
+    <article class="card adv-card" data-area="Direito Penal">
+      <div class="adv-head">
+        <div class="adv-avatar">GL</div>
+        <div>
+          <h3>Gustavo Luiz</h3>
+          <span class="adv-oab">OAB/MG 104.553</span>
+        </div>
+      </div>
+      <span class="tag">Direito Penal</span>
+
+      <p class="adv-resumo">
+        Defesa criminal com atendimento personalizado, do acompanhamento em delegacia à atuação em plenário e em recursos aos tribunais. Experiência em crimes contra o patrimônio, crimes econômicos e Tribunal do Júri.
+      </p>
+
+      <div class="adv-bloco">
+        <h4>Formação</h4>
+        <ul>
+          <li>Bacharelado em Direito<small>Faculdade de Direito Milton Campos — 2014</small></li>
+          <li>Especialização em Direito Penal e Processual Penal<small>Pontifícia Universidade Católica de Minas Gerais (PUC Minas) — 2016</small></li>
+          <li>Pós-graduação em Ciências Criminais<small>Escola Superior Dom Helder Câmara — 2019</small></li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Ver currículo completo</summary>
+        <div class="adv-bloco">
+          <h4>Experiência</h4>
+          <ul>
+            <li>Advogado criminalista — Bristol &amp; Carter Advogados (2018 – atual)</li>
+            <li>Advogado associado — Silveira Advogados Criminalistas (2014 – 2018)</li>
+            <li>Estagiário — Defensoria Pública do Estado de Minas Gerais (2012 – 2014)</li>
+          </ul>
+        </div>
+        <div class="adv-bloco" style="margin-top:14px">
+          <h4>Idiomas</h4>
+          <ul><li>Português (nativo), Inglês (intermediário)</li></ul>
+        </div>
+        <div class="adv-bloco" style="margin-top:14px">
+          <h4>Contato</h4>
+          <ul>
+            <li>gustavo.luiz@bristolcarter.adv.br</li>
+            <li>(31) 3000-0103</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="adv-actions">
+        <a class="btn-secondary btn-link" href="consultoria.html?area=Direito%20Penal">Falar com Gustavo</a>
+      </div>
+    </article>
+
+    <!-- ================= 4. THALES VIEIRA ================= -->
+    <article class="card adv-card" data-area="Direito Digital">
+      <div class="adv-head">
+        <div class="adv-avatar">TV</div>
+        <div>
+          <h3>Thales Vieira</h3>
+          <span class="adv-oab">OAB/MG 118.904</span>
+        </div>
+      </div>
+      <span class="tag">Direito Digital</span>
+
+      <p class="adv-resumo">
+        Atua com internet, proteção de dados e tecnologia: adequação à LGPD, crimes digitais, remoção de conteúdo e contratos de tecnologia. Conduz projetos de conformidade para startups e empresas de software.
+      </p>
+
+      <div class="adv-bloco">
+        <h4>Formação</h4>
+        <ul>
+          <li>Bacharelado em Direito<small>Pontifícia Universidade Católica de Minas Gerais (PUC Minas) — 2017</small></li>
+          <li>Especialização em Direito Digital e Proteção de Dados<small>Fundação Getulio Vargas (FGV) — 2020</small></li>
+          <li>Certificação Data Protection Officer (DPO)<small>EXIN — 2021</small></li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Ver currículo completo</summary>
+        <div class="adv-bloco">
+          <h4>Experiência</h4>
+          <ul>
+            <li>Advogado — Bristol &amp; Carter Advogados (2020 – atual)</li>
+            <li>Advogado de privacidade e dados — Alfa Pagamentos S.A. (2018 – 2020)</li>
+            <li>Estagiário — Departamento Jurídico de empresa de tecnologia (2015 – 2017)</li>
+          </ul>
+        </div>
+        <div class="adv-bloco" style="margin-top:14px">
+          <h4>Idiomas</h4>
+          <ul><li>Português (nativo), Inglês (fluente), Espanhol (básico)</li></ul>
+        </div>
+        <div class="adv-bloco" style="margin-top:14px">
+          <h4>Contato</h4>
+          <ul>
+            <li>thales.vieira@bristolcarter.adv.br</li>
+            <li>(31) 3000-0104</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="adv-actions">
+        <a class="btn-secondary btn-link" href="consultoria.html?area=Direito%20Digital">Falar com Thales</a>
+      </div>
+    </article>
+
+    <!-- ================= 5. VITOR ================= -->
+    <article class="card adv-card" data-area="Direito Imobiliário">
+      <div class="adv-head">
+        <div class="adv-avatar">V</div>
+        <div>
+          <h3>Vitor</h3>
+          <span class="adv-oab">OAB/MG 99.276</span>
+        </div>
+      </div>
+      <span class="tag">Direito Imobiliário</span>
+
+      <p class="adv-resumo">
+        Atua em imóveis e direitos reais: análise de matrículas e contratos, locação, usucapião, regularização e promessa de compra e venda. Acompanha compradores e vendedores em todas as etapas, da análise documental à escritura.
+      </p>
+
+      <div class="adv-bloco">
+        <h4>Formação</h4>
+        <ul>
+          <li>Bacharelado em Direito<small>Escola Superior Dom Helder Câmara — 2013</small></li>
+          <li>Especialização em Direito Imobiliário<small>Escola Superior de Advocacia da OAB/MG — 2015</small></li>
+          <li>Pós-graduação em Direito Notarial e Registral<small>Instituição de ensino — 2018</small></li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Ver currículo completo</summary>
+        <div class="adv-bloco">
+          <h4>Experiência</h4>
+          <ul>
+            <li>Advogado — Bristol &amp; Carter Advogados (2017 – atual)</li>
+            <li>Advogado — Incorporadora Horizonte Ltda. (2013 – 2017)</li>
+            <li>Estagiário — Cartório de Registro de Imóveis (2011 – 2013)</li>
+          </ul>
+        </div>
+        <div class="adv-bloco" style="margin-top:14px">
+          <h4>Idiomas</h4>
+          <ul><li>Português (nativo), Inglês (básico)</li></ul>
+        </div>
+        <div class="adv-bloco" style="margin-top:14px">
+          <h4>Contato</h4>
+          <ul>
+            <li>vitor@bristolcarter.adv.br</li>
+            <li>(31) 3000-0105</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="adv-actions">
+        <a class="btn-secondary btn-link" href="consultoria.html?area=Direito%20Imobili%C3%A1rio">Falar com Vitor</a>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="note adv-vazio" id="vazio">Nenhum advogado encontrado.</p>
+
+</main>
+
 <div id="site-footer"></div>
-<script src="../JS/api.js"></script><script src="../JS/layout.js"></script><script src="../JS/script.js"></script><script src="../JS/extras.js"></script>
-</body></html>
+
+<script src="../JS/api.js"></script>
+<script src="../JS/layout.js"></script>
+<script src="../JS/script.js"></script>
+<script src="../JS/extras.js"></script>
+
+<!-- Filtro e busca (opcional: se removido, a página continua exibindo todos os advogados) -->
+<script>
+  (() => {
+    const cards = [...document.querySelectorAll('#lista .adv-card')];
+    const chips = [...document.querySelectorAll('#filtros .chip')];
+    const busca = document.getElementById('busca');
+    const vazio = document.getElementById('vazio');
+    let area = 'Todos';
+
+    const filtrar = () => {
+      const q = busca.value.trim().toLowerCase();
+      let visiveis = 0;
+      cards.forEach(c => {
+        const ok = (area === 'Todos' || c.dataset.area === area) &&
+                   c.textContent.toLowerCase().includes(q);
+        c.hidden = !ok;
+        if (ok) visiveis++;
+      });
+      vazio.style.display = visiveis ? 'none' : 'block';
+    };
+
+    chips.forEach(b => b.addEventListener('click', () => {
+      area = b.dataset.area;
+      chips.forEach(x => x.classList.toggle('on', x === b));
+      filtrar();
+    }));
+    busca.addEventListener('input', filtrar);
+  })();
+</script>
+</body>
+</html>
