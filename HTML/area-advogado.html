@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Advogado | Bristol &amp; Carter</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/extras.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body data-page="advogado">
+
+    <div id="site-header"></div>
+    <main class="page" id="root"></main>
+    <div id="site-footer"></div>
+
+    <script src="../JS/api.js"></script>
+    <script src="../JS/layout.js"></script>
+    <script src="../JS/extras.js"></script>
+    <script>
+    (() => {
+        const root = document.querySelector('#root');
+        const CHAVE = 'bc-advogado';   // sessão separada da sessão do cliente
+        const STATUS = ['nova', 'em andamento', 'concluída'];
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+        const ler = () => { try { return JSON.parse(sessionStorage.getItem(CHAVE)); } catch { return null; } };
+        const auth = () => ({ Authorization: 'Bearer ' + ler().token });
+        const titulo = t => `<div class="section-title"><span>Área do Advogado</span><h2>${t}</h2></div>`;
+        const campo = (id, rotulo, extra) => `<div class="field"><label for="${id}">${rotulo}</label><input id="${id}" name="${id}" ${extra}><span class="msg-err"></span></div>`;
+
+        function acesso(aviso = '') {
+            root.innerHTML = `${titulo('Acesse Seus Casos')}
+            <div class="card" style="max-width:560px;margin:auto">
+                <div class="tabs"><button type="button" class="on">Entrar</button></div>
+                <form novalidate>
+                    ${campo('cpf', 'CPF', 'inputmode="numeric" maxlength="14" autocomplete="username" placeholder="000.000.000-00"')}
+                    ${campo('senha', 'Senha', 'type="password" autocomplete="current-password"')}
+                    <p class="msg-err" role="alert" style="margin-bottom:12px">${esc(aviso)}</p>
+                    <button class="btn-primary" type="submit">Entrar</button>
+                </form>
+            </div>`;
+            const f = root.querySelector('form'), msg = f.querySelector('[role=alert]');
+
+            // máscara do CPF
+            f.cpf.oninput = () => f.cpf.value = f.cpf.value.replace(/\D/g, '').slice(0, 11)
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+
+            f.onsubmit = async e => {
+                e.preventDefault();
+                const cpf = f.cpf.value.replace(/\D/g, ''), senha = f.senha.value;
+                if (cpf.length !== 11 || !senha) { msg.textContent = 'Informe o CPF completo e a senha.'; return; }
+                try {
+                    const r = await Api.req('/login-advogado', { method: 'POST', body: JSON.stringify({ cpf, senha }) });
+                    sessionStorage.setItem(CHAVE, JSON.stringify(r));
+                    painel();
+                } catch (er) { msg.textContent = er.message; }
+            };
+        }
+
+        async function painel() {
+            const u = ler();
+            root.innerHTML = `${titulo('Olá, ' + esc(u.nome.split(' ')[0]))}
+            <section class="card" style="overflow-x:auto;margin-bottom:30px">
+                <h3>Solicitações de consultoria</h3><div id="lista"><p>Carregando…</p></div>
+            </section>
+            <aside class="card">
+                <h3>Seus dados</h3><p>${esc(u.nome)}</p><p>${esc(u.registro)}</p><p>${esc(u.contato)}</p>
+                <p style="margin-top:22px"><button class="btn-secondary btn-link" type="button" id="sair">Sair</button></p>
+            </aside>`;
+            root.querySelector('#sair').onclick = () => { sessionStorage.removeItem(CHAVE); acesso(); };
+            const lista = root.querySelector('#lista');
+            try {
+                const dados = await Api.req('/advogado/solicitacoes', { headers: auth() });
+                if (!dados.length) { lista.innerHTML = '<p>Nenhuma solicitação recebida.</p>'; return; }
+                lista.innerHTML = `<table class="tbl">
+                    <tr><th>Protocolo</th><th>Cliente</th><th>Caso</th><th>Status</th></tr>
+                    ${dados.map(s => `<tr>
+                        <td>${esc(s.protocolo)}<br><small>${esc(s.data)}</small></td>
+                        <td>${esc(s.nome)}<br><small>${esc(s.telefone)}<br>${esc(s.email)}</small></td>
+                        <td><strong>${esc(s.area)}</strong> (${esc(s.urgencia)})<br>${esc(s.mensagem)}</td>
+                        <td><select data-id="${s.id}" aria-label="Status" style="padding:8px;background:#0e0e0e;border:1px solid #333;color:#fff">
+                            ${STATUS.map(o => `<option${o === s.status ? ' selected' : ''}>${o}</option>`).join('')}
+                        </select></td>
+                    </tr>`).join('')}
+                </table><p role="status" style="margin-top:14px"></p>`;
+                lista.querySelectorAll('select').forEach(sel => sel.onchange = async () => {
+                    const msg = lista.querySelector('[role=status]');
+                    try {
+                        await Api.req('/advogado/solicitacoes/' + sel.dataset.id, { method: 'PATCH', headers: auth(), body: JSON.stringify({ status: sel.value }) });
+                        msg.textContent = 'Status salvo.';
+                    } catch (er) { msg.textContent = 'Status não salvo: ' + er.message; }
+                });
+            } catch (er) {
+                if (/sessão/i.test(er.message)) { sessionStorage.removeItem(CHAVE); acesso(er.message); }
+                else lista.innerHTML = `<p>${esc(er.message)}</p>`;
+            }
+        }
+
+        ler() ? painel() : acesso();
+    })();
+    </script>
+</body>
+</html>
