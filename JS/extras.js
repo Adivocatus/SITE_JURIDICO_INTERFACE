@@ -4,16 +4,22 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const toast = t => { let e = $('.toast') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'toast' })); e.textContent = t; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 3500); };
   const erroApi = e => /fetch/i.test(e.message) ? 'Servidor indisponível. Verifique se a API está rodando.' : e.message;
-  const cpfOk = v => { const d = v.replace(/\D/g, ''); if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false;
-    for (let t = 9; t < 11; t++) { let s = 0; for (let i = 0; i < t; i++) s += d[i] * (t + 1 - i); if ((s * 10 % 11) % 10 != d[t]) return false; } return true; };
+  const cpfOk = v => {
+    const d = v.replace(/\D/g, ''); if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false;
+    for (let t = 9; t < 11; t++) { let s = 0; for (let i = 0; i < t; i++) s += d[i] * (t + 1 - i); if ((s * 10 % 11) % 10 != d[t]) return false; } return true;
+  };
   const mask = {
     cpf: v => v.replace(/\D/g, '').slice(0, 11).replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'),
     tel: v => { const d = v.replace(/\D/g, '').slice(0, 11); return d.length > 10 ? d.replace(/(\d\d)(\d{5})(\d{4})/, '($1) $2-$3') : d.replace(/(\d\d)(\d{4})(\d{0,4})/, '($1) $2-$3').replace(/-$/, ''); }
   };
-  const validate = (f, rules) => { let ok = true;
-    for (const [k, fn] of Object.entries(rules)) { const el = f.elements[k], r = fn(el.type === 'checkbox' ? el.checked : el.value.trim()), box = el.closest('.field');
-      box.classList.toggle('err', r !== true); $('.msg-err', box).textContent = r === true ? '' : r; if (r !== true) ok = false; }
-    return ok; };
+  const validate = (f, rules) => {
+    let ok = true;
+    for (const [k, fn] of Object.entries(rules)) {
+      const el = f.elements[k], r = fn(el.type === 'checkbox' ? el.checked : el.value.trim()), box = el.closest('.field');
+      box.classList.toggle('err', r !== true); $('.msg-err', box).textContent = r === true ? '' : r; if (r !== true) ok = false;
+    }
+    return ok;
+  };
   const bindMasks = () => $$('[data-mask]').forEach(i => i.oninput = () => i.value = mask[i.dataset.mask](i.value));
   const field = (id, label, extra = '', tag = 'input') => `<div class="field"><label for="${id}">${label}</label><${tag} id="${id}" name="${id}" ${extra}>${tag === 'input' ? '' : `</${tag}>`}<span class="msg-err"></span></div>`;
   const AREAS = ['Direito Trabalhista', 'Direito Penal', 'Direito Tributário', 'Direito Empresarial', 'Direito Imobiliário', 'Direito Digital'];
@@ -21,20 +27,28 @@
 
   /* ---------- comuns ---------- */
   const header = $('.header'), nav = $('.navbar');
-  if (header && nav) { const b = Object.assign(document.createElement('button'), { className: 'menu-toggle', type: 'button', textContent: '☰' });
+  if (header && nav) {
+    const b = Object.assign(document.createElement('button'), { className: 'menu-toggle', type: 'button', textContent: '☰' });
     b.setAttribute('aria-label', 'Abrir menu'); b.onclick = () => nav.classList.toggle('open'); header.append(b);
-    nav.addEventListener('click', e => e.target.closest('a') && nav.classList.remove('open')); }
+    nav.addEventListener('click', e => e.target.closest('a') && nav.classList.remove('open'));
+  }
   document.addEventListener('click', e => { const q = e.target.closest('.acc-q'); q && q.parentElement.classList.toggle('open'); });
   const up = Object.assign(document.createElement('button'), { className: 'up', type: 'button', textContent: '↑', onclick: () => scrollTo({ top: 0 }) });
   up.setAttribute('aria-label', 'Voltar ao topo'); document.body.append(up);
   addEventListener('scroll', () => up.classList.toggle('show', scrollY > 600), { passive: true });
-  document.body.insertAdjacentHTML('beforeend', `<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${BC.whatsapp}">WhatsApp</a>`);
-  const co = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; co.unobserve(e.target);
-    const end = +e.target.dataset.count; let n = 0; const st = () => { n += Math.max(1, end / 40); e.target.textContent = Math.min(end, Math.round(n)); n < end && requestAnimationFrame(st); }; st(); }));
+  document.body.insertAdjacentHTML('beforeend', `<a class="wa" href="mailto:${BC.email}">E-mail</a>`);
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; co.unobserve(e.target);
+    const end = +e.target.dataset.count; let n = 0; const st = () => { n += Math.max(1, end / 40); e.target.textContent = Math.min(end, Math.round(n)); n < end && requestAnimationFrame(st); }; st();
+  }));
   $$('[data-count]').forEach(el => co.observe(el));
-  try { if (!localStorage.getItem('bc-cookies')) { const c = document.createElement('div'); c.className = 'cookie';
-    c.innerHTML = '<span>Usamos apenas cookies essenciais e armazenamento local para o funcionamento do site, conforme a LGPD.</span><button class="btn-primary" type="button">Entendi</button>';
-    $('button', c).onclick = () => { localStorage.setItem('bc-cookies', 1); c.remove(); }; document.body.append(c); } } catch {}
+  try {
+    if (!localStorage.getItem('bc-cookies')) {
+      const c = document.createElement('div'); c.className = 'cookie';
+      c.innerHTML = '<span>Usamos apenas cookies essenciais e armazenamento local para o funcionamento do site, conforme a LGPD.</span><button class="btn-primary" type="button">Entendi</button>';
+      $('button', c).onclick = () => { localStorage.setItem('bc-cookies', 1); c.remove(); }; document.body.append(c);
+    }
+  } catch { }
   bindMasks();
 
   /* ---------- áreas de atuação ---------- */
@@ -58,8 +72,10 @@
     let cat = 'Todos';
     root.innerHTML = `<div class="section-title"><span>Conteúdo Jurídico</span><h2>Artigos e Orientações</h2></div><input class="search" type="search" placeholder="Buscar artigo" aria-label="Buscar artigo">
       <div class="bar">${['Todos', ...new Set(A.map(a => a[0]))].map((c, i) => `<button type="button" class="chip${i ? '' : ' on'}">${c}</button>`).join('')}</div><div class="grid" id="lista"></div>`;
-    const draw = () => { const q = $('.search').value.toLowerCase(); $('#lista').innerHTML = A.filter(a => (cat === 'Todos' || a[0] === cat) && a[1].toLowerCase().includes(q))
-      .map(a => `<article class="card"><span class="tag">${a[0]}</span><h3>${a[1]}</h3><p>Texto do artigo — substitua pelo conteúdo real.</p></article>`).join('') || '<p class="note">Nenhum artigo encontrado.</p>'; };
+    const draw = () => {
+      const q = $('.search').value.toLowerCase(); $('#lista').innerHTML = A.filter(a => (cat === 'Todos' || a[0] === cat) && a[1].toLowerCase().includes(q))
+        .map(a => `<article class="card"><span class="tag">${a[0]}</span><h3>${a[1]}</h3><p>Texto do artigo — substitua pelo conteúdo real.</p></article>`).join('') || '<p class="note">Nenhum artigo encontrado.</p>';
+    };
     $('.search').oninput = draw; $$('.chip').forEach(b => b.onclick = () => { cat = b.textContent; $$('.chip').forEach(x => x.classList.toggle('on', x === b)); draw(); }); draw();
   }
 
@@ -74,38 +90,43 @@
       <button class="btn-primary" type="submit">Enviar solicitação</button></form>
       <aside class="card"><h3>Como funciona</h3><ol class="passos"><li>Você descreve o caso.</li><li>A triagem encaminha ao advogado da área.</li><li>Ele retorna o contato em horário comercial.</li></ol><p class="note">Não envie senhas nem documentos por este formulário.</p></aside></div><div id="res"></div>`;
     bindMasks(); const f = $('#f'), p = new URLSearchParams(location.search).get('area'); if (p) f.area.value = p;
-    f.onsubmit = async e => { e.preventDefault();
-      if (!validate(f, { nome: v => v.split(/\s+/).length >= 2 || 'Informe nome e sobrenome.', email: v => /\S+@\S+\.\S+/.test(v) || 'E-mail inválido.', telefone: v => v.replace(/\D/g, '').length >= 10 || 'Telefone inválido.',
-        area: v => !!v || 'Escolha uma área.', mensagem: v => v.length >= 30 || 'Descreva com pelo menos 30 caracteres.', lgpd: v => v || 'É necessário autorizar.' })) return;
+    f.onsubmit = async e => {
+      e.preventDefault();
+      if (!validate(f, {
+        nome: v => v.split(/\s+/).length >= 2 || 'Informe nome e sobrenome.', email: v => /\S+@\S+\.\S+/.test(v) || 'E-mail inválido.', telefone: v => v.replace(/\D/g, '').length >= 10 || 'Telefone inválido.',
+        area: v => !!v || 'Escolha uma área.', mensagem: v => v.length >= 30 || 'Descreva com pelo menos 30 caracteres.', lgpd: v => v || 'É necessário autorizar.'
+      })) return;
       const btn = $('button[type=submit]', f); btn.disabled = true;
       const d = await enviarSolicitacao({ nome: f.nome.value.trim(), email: f.email.value.trim(), telefone: f.telefone.value, area: f.area.value, urgencia: f.urgencia.value, mensagem: f.mensagem.value.trim() });
       const txt = `Protocolo ${d.protocolo}\nNome: ${d.nome}\nTelefone: ${d.telefone}\nÁrea: ${d.area}\nUrgência: ${d.urgencia}\n\n${d.mensagem}`;
-      $('#res').innerHTML = `<div class="card" style="margin-top:30px"><h3>${d.status === 'enviada' ? 'Solicitação enviada' : 'Solicitação registrada, falta enviar'}</h3><p>Protocolo <strong>${d.protocolo}</strong>.${d.status === 'enviada' ? ' Retornaremos em breve.' : ' O servidor está indisponível; envie agora por um dos canais:'}</p>
-        ${d.status === 'enviada' ? '' : `<p style="margin-top:16px"><a class="btn-primary btn-link" target="_blank" rel="noopener" href="https://wa.me/${BC.whatsapp}?text=${encodeURIComponent(txt)}">WhatsApp</a> <a class="btn-secondary btn-link" href="mailto:${BC.email}?subject=${encodeURIComponent('Consultoria ' + d.protocolo)}&body=${encodeURIComponent(txt)}">E-mail</a></p>`}</div>`;
-      f.reset(); btn.disabled = false; $('#res').scrollIntoView({ behavior: 'smooth' }); };
+      $('#res').innerHTML = `<div class="card" style="margin-top:30px"><h3>${d.status === 'enviada' ? 'Solicitação enviada' : 'Solicitação registrada, falta enviar'}</h3><p>Protocolo <strong>${d.protocolo}</strong>.${d.status === 'enviada' ? ' Retornaremos em breve.' : ' O servidor está indisponível; envie agora por e-mail:'}</p>
+        ${d.status === 'enviada' ? '' : `<p style="margin-top:16px"><a class="btn-primary btn-link" href="mailto:${BC.email}?subject=${encodeURIComponent('Consultoria ' + d.protocolo)}&body=${encodeURIComponent(txt)}">Enviar por e-mail</a></p>`}</div>`;
+      f.reset(); btn.disabled = false; $('#res').scrollIntoView({ behavior: 'smooth' });
+    };
   }
 
   /* ---------- área do cliente ---------- */
   if (page === 'cliente') {
     const render = () => { const u = Sessao.get(); u ? painel(u) : acesso(); };
-    const acesso = () => { root.innerHTML = `<div class="section-title"><span>Área do Cliente</span><h2>Acompanhe seus atendimentos</h2></div>
-      <div class="card" style="max-width:560px;margin:auto"><div class="tabs"><button type="button" class="on" data-t="l">Entrar</button><button type="button" data-t="c">Criar conta</button></div>
+    const acesso = () => {
+      root.innerHTML = `<div class="section-title"><span>Área do Cliente</span><h2>Acompanhe seus atendimentos</h2></div>
+      <div class="card" style="max-width:560px;margin:auto"><div class="tabs"><button type="button" class="on">Entrar</button></div>
       <form id="fl" novalidate>${field('cpf', 'CPF', 'data-mask="cpf" inputmode="numeric" placeholder="000.000.000-00"')}${field('senha', 'Senha', 'type="password" autocomplete="current-password"')}<button class="btn-primary" type="submit">Entrar</button></form>
-      <form id="fc" novalidate hidden>${field('nome', 'Nome completo', '')}${field('cpf', 'CPF', 'data-mask="cpf" inputmode="numeric"')}${field('senha', 'Senha (até 20 caracteres)', 'type="password" maxlength="20" autocomplete="new-password"')}${field('endereco', 'Endereço', 'maxlength="100"')}${field('contato', 'Telefone ou e-mail', 'maxlength="50"')}${field('dados', 'Resumo do seu caso (opcional)', 'maxlength="200" rows="3"', 'textarea')}
-      <div class="field"><label class="check"><input type="checkbox" name="lgpd" style="margin-top:4px"> Autorizo o tratamento dos meus dados (LGPD).</label><span class="msg-err"></span></div><button class="btn-primary" type="submit">Criar conta</button></form></div>`;
-      bindMasks(); const fl = $('#fl'), fc = $('#fc');
-      $$('.tabs button').forEach(b => b.onclick = () => { $$('.tabs button').forEach(x => x.classList.toggle('on', x === b)); fl.hidden = b.dataset.t !== 'l'; fc.hidden = b.dataset.t !== 'c'; });
-      fl.onsubmit = async e => { e.preventDefault(); if (!validate(fl, { cpf: v => cpfOk(v) || 'CPF inválido.', senha: v => !!v || 'Informe a senha.' })) return;
+      <p style="margin-top:22px;color:#bbb;font-size:14px">Ainda não tem conta? Faça seu cadastro na <a href="index.html" style="color:var(--gold)">página inicial</a>.</p></div>`;
+      bindMasks(); const fl = $('#fl');
+      fl.onsubmit = async e => {
+        e.preventDefault(); if (!validate(fl, { cpf: v => cpfOk(v) || 'CPF inválido.', senha: v => !!v || 'Informe a senha.' })) return;
         try { const r = await Api.login({ cpf: fl.cpf.value, senha: fl.senha.value }); Sessao.set({ nome: r.NomeCliente || r.nome, contato: r.ContatoCliente || r.contato || '' }); render(); }
-        catch (er) { toast(erroApi(er)); } };
-      fc.onsubmit = async e => { e.preventDefault(); if (!validate(fc, { nome: v => v.split(/\s+/).length >= 2 || 'Informe nome e sobrenome.', cpf: v => cpfOk(v) || 'CPF inválido.', senha: v => v.length >= 6 || 'Mínimo de 6 caracteres.', endereco: v => v.length >= 5 || 'Informe o endereço.', contato: v => v.length >= 8 || 'Informe um contato.', lgpd: v => v || 'É necessário autorizar.' })) return;
-        try { await Api.cadastrar({ NomeCliente: fc.nome.value.trim(), SenhaCliente: fc.senha.value, CPF_Cliente: fc.cpf.value, EnderecoClientes: fc.endereco.value.trim(), ContatoCliente: fc.contato.value.trim(), DadosJuridicosClientes: fc.dados.value.trim() || '-' });
-          toast('Conta criada! Agora é só entrar.'); fc.reset(); $('.tabs button').click(); } catch (er) { toast(erroApi(er)); } }; };
-    const painel = u => { let l = []; try { l = JSON.parse(localStorage.getItem('bc-solicitacoes') || '[]'); } catch {}
+        catch (er) { toast(erroApi(er)); }
+      };
+    };
+    const painel = u => {
+      let l = []; try { l = JSON.parse(localStorage.getItem('bc-solicitacoes') || '[]'); } catch { }
       root.innerHTML = `<div class="section-title"><span>Área do Cliente</span><h2>Olá, ${esc(u.nome.split(' ')[0])}</h2></div><div class="two"><section class="card"><h3>Suas solicitações neste aparelho</h3>
         ${l.length ? `<table class="tbl"><tr><th>Protocolo</th><th>Área</th><th>Data</th><th>Status</th></tr>${l.map(s => `<tr><td>${esc(s.protocolo)}</td><td>${esc(s.area)}</td><td>${esc(s.data)}</td><td>${esc(s.status)}</td></tr>`).join('')}</table>` : '<p>Nenhuma solicitação ainda.</p>'}</section>
         <aside class="card"><h3>Seus dados</h3><p>${esc(u.nome)}</p><p>${esc(u.contato)}</p><p style="margin-top:22px"><a class="btn-primary btn-link" href="consultoria.html">Nova solicitação</a> <button class="btn-secondary btn-link" type="button" id="sair">Sair</button></p></aside></div>`;
-      $('#sair').onclick = () => { Sessao.clear(); render(); }; };
+      $('#sair').onclick = () => { Sessao.clear(); render(); };
+    };
     render();
   }
 })();

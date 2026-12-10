@@ -3,7 +3,7 @@
 
 const BC = {
     email: 'atvocatusjuris@gmail.com',
-    whatsapp: '5531900000000'
+    whatsapp: '3199164508'
 };
 
 const Api = {
